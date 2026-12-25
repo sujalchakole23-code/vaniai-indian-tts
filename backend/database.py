@@ -287,5 +287,5 @@ def init_db() -> None:
             conn.execute(
                 """INSERT INTO users (email, name, password_hash, auth_provider, role, free_credits, max_free_credits, is_active, created_at)
                 VALUES (?, ?, ?, 'email', 'admin', 100, 100, 1, ?)""",
-                (admin_email, "Sujal Sakole", hash_password(admin_password), utc_now_iso()),
+                (admin_email, "SUJAL CHAKOLE", hash_password(admin_password), utc_now_iso()),
             )
