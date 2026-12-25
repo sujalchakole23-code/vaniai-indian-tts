@@ -515,10 +515,10 @@ async function loadAdminData() {
 
     const s = overview.stats;
     document.getElementById("adminStatsGrid").innerHTML = `
-      <div class="card"><div class="stat-label">Total Users</div><div class="stat-value stat-saffron">${s.total_users}</div></div>
-      <div class="card"><div class="stat-label">Completed Audios</div><div class="stat-value stat-green">${s.completed_audios}</div></div>
-      <div class="card"><div class="stat-label">Failed Generations</div><div class="stat-value" style="color:#fca5a5">${s.failed_generations}</div></div>
-      <div class="card"><div class="stat-label">Characters Synthesized</div><div class="stat-value stat-purple">${s.total_characters_synthesized}</div></div>
+      <div class="card"><div class="stat-label">Total Users</div><div class="stat-value stat-saffron">${s.total_users}</div><div class="text-muted">Emails saved for offers</div></div>
+      <div class="card"><div class="stat-label">Paid Users</div><div class="stat-value stat-green">0</div><div class="text-muted">Payments disabled (Free Mode)</div></div>
+      <div class="card"><div class="stat-label">Renewal Pending</div><div class="stat-value" style="color:#fda4af">0</div><div class="text-muted">Did not re-pay</div></div>
+      <div class="card"><div class="stat-label">Completed Audios</div><div class="stat-value stat-purple">${s.completed_audios}</div><div class="text-muted">${s.total_characters_synthesized} chars total</div></div>
     `;
 
     document.getElementById("adminUsersTable").innerHTML = `
