@@ -93,6 +93,17 @@ function showView(viewName) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function openAdminAccess() {
+  if (currentUser && currentUser.role === "admin") {
+    showView("admin");
+    return;
+  }
+  showAuth("login");
+  const emailEl = document.getElementById("loginEmail");
+  if (emailEl && !emailEl.value) emailEl.value = "admin@vaniai.in";
+  showToast("Admin email और password से login करें।", "info");
+}
+
 function showAuth(mode) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.getElementById("view-auth").classList.add("active");
@@ -221,8 +232,11 @@ async function loadDashboard() {
       apiFetch("/api/audio/history"),
     ]);
     currentUser = meData.user;
+    const isAdmin = currentUser.role === "admin";
     document.getElementById("dashUserName").textContent = currentUser.name;
-    document.getElementById("dashCredits").textContent = `${currentUser.free_credits} / ${currentUser.max_free_credits}`;
+    document.getElementById("dashCredits").textContent = isAdmin
+      ? "∞ Unlimited"
+      : `${currentUser.free_credits} / ${currentUser.max_free_credits}`;
     document.getElementById("dashLangCount").textContent = langData.languages.length;
     document.getElementById("dashVoiceCount").textContent = voiceData.voices.length;
     document.getElementById("dashAudioCount").textContent = meData.total_generated;
@@ -253,7 +267,10 @@ async function loadDashboard() {
 // ------------- TTS Studio -------------
 
 async function loadStudioData() {
-  document.getElementById("studioCredits").textContent = currentUser ? currentUser.free_credits : 0;
+  document.getElementById("studioCredits").textContent =
+    currentUser && currentUser.role === "admin"
+      ? "∞ Unlimited (Admin)"
+      : (currentUser ? currentUser.free_credits : 0);
   try {
     const [langData, voiceData] = await Promise.all([
       apiFetch("/api/languages"),
@@ -369,7 +386,8 @@ async function handleGenerateAudio() {
     });
 
     currentUser.free_credits = data.remaining_credits;
-    document.getElementById("studioCredits").textContent = data.remaining_credits;
+    document.getElementById("studioCredits").textContent =
+      currentUser.role === "admin" ? "∞ Unlimited (Admin)" : data.remaining_credits;
 
     const a = data.audio;
     document.getElementById("resultTitle").textContent = `${a.voice_name} — ${a.language_name}`;
@@ -441,7 +459,10 @@ function loadAccount() {
   if (!currentUser) return;
   document.getElementById("accName").value = currentUser.name;
   document.getElementById("accEmail").value = currentUser.email;
-  document.getElementById("accCredits").value = `${currentUser.free_credits} / ${currentUser.max_free_credits} free generations remaining`;
+  document.getElementById("accCredits").value =
+    currentUser.role === "admin"
+      ? "∞ Unlimited (Admin — no credit deduction)"
+      : `${currentUser.free_credits} / ${currentUser.max_free_credits} free generations remaining`;
 }
 
 async function handleUpdateProfile(e) {

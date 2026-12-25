@@ -6,7 +6,7 @@
   <title>VaniAI — India's AI Voice Generator Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/app.css" />
 </head>
 <body>
@@ -27,7 +27,7 @@
       <button class="nav-btn auth-only" data-view="studio" onclick="showView('studio')" style="display:none">Text-to-Speech</button>
       <button class="nav-btn auth-only" data-view="history" onclick="showView('history')" style="display:none">My Audio</button>
       <button class="nav-btn auth-only" data-view="cloning" onclick="showView('cloning')" style="display:none">Voice Cloning</button>
-      <button class="nav-btn admin-only" data-view="admin" onclick="showView('admin')" style="display:none">Admin</button>
+      <button class="nav-btn" data-view="admin" onclick="openAdminAccess()">⚡ Admin Panel</button>
       <span class="badge-free">● FREE MODE</span>
       <button class="btn btn-secondary btn-sm guest-only" onclick="showAuth('login')">Login</button>
       <button class="btn btn-primary btn-sm guest-only" onclick="showAuth('signup')">Start Free</button>
@@ -363,7 +363,10 @@
           <h2 class="section-title">Admin Panel</h2>
           <p class="section-sub">Monitor users, audios, voices, languages, API logs & future subscription plans.</p>
         </div>
-        <button class="btn btn-secondary btn-sm" onclick="loadAdminData()">↻ Refresh</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="showView('studio')">🎙️ Generate Free Audio (∞ Unlimited)</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadAdminData()">↻ Refresh</button>
+        </div>
       </div>
 
       <div class="grid-4 mt-2" id="adminStatsGrid"></div>
