@@ -665,3 +665,32 @@ th { color: var(--text-muted); font-weight: 700; text-transform: uppercase; font
 
 .carousel-arrow.prev { left: 14px; }
 .carousel-arrow.next { right: 14px; }
+
+/* Infinite Auto-Scrolling Reviews Marquee */
+.reviews-marquee {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+.reviews-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: reviewsLoop 32s linear infinite;
+}
+
+.reviews-marquee:hover .reviews-track {
+  animation-play-state: paused;
+}
+
+.review-card {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+@keyframes reviewsLoop {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 9px)); }
+}

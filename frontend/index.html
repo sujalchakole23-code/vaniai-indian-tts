@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/app.css?v=5" />
+  <link rel="stylesheet" href="/static/app.css?v=6" />
 </head>
 <body>
   <div class="tricolour-bar"></div>
@@ -113,42 +113,55 @@
         </div>
       </div>
 
-      <!-- Creator Reviews -->
+      <!-- Creator Reviews (Infinite Auto-Scrolling Marquee) -->
       <div class="mt-3">
         <h2 class="section-title" style="text-align:center;">Loved by Creators Across India</h2>
-        <p class="section-sub" style="text-align:center;">See what early users are saying about VaniAI</p>
-        <div class="grid-3 mt-2">
-          <div class="card">
-            <div style="color:var(--saffron); font-size:1rem; margin-bottom:8px;">★★★★★</div>
-            <p class="text-muted">"Hindi narration sounds super natural for my YouTube Shorts. Setup took less than a minute!"</p>
-            <div class="mt-2"><strong>Rohan Deshmukh</strong><div class="voice-meta">YouTube Creator, Pune</div></div>
-          </div>
-          <div class="card">
-            <div style="color:var(--saffron); font-size:1rem; margin-bottom:8px;">★★★★★</div>
-            <p class="text-muted">"Marathi voice quality is really clean and clear. Best free tool for Instagram Reels voiceovers."</p>
-            <div class="mt-2"><strong>Sneha Kulkarni</strong><div class="voice-meta">Reels Creator, Mumbai</div></div>
-          </div>
-          <div class="card">
-            <div style="color:var(--saffron); font-size:1rem; margin-bottom:8px;">★★★★★</div>
-            <p class="text-muted">"Simple UI, fast MP3 download, and awesome Indian accent options. Totally beginner-friendly."</p>
-            <div class="mt-2"><strong>Amit Verma</strong><div class="voice-meta">Video Editor, Indore</div></div>
+        <p class="section-sub" style="text-align:center;">See what creators are saying about VaniAI</p>
+        <div class="reviews-marquee mt-2">
+          <div class="reviews-track">
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Hindi narration sounds super natural for my YouTube Shorts. Setup took less than a minute!"</p><div class="mt-2"><strong>Rohan Deshmukh</strong><div class="voice-meta">YouTube Creator, Pune</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Marathi voice quality is really clean and clear. Best free tool for Instagram Reels voiceovers."</p><div class="mt-2"><strong>Sneha Kulkarni</strong><div class="voice-meta">Reels Creator, Mumbai</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Simple UI, fast MP3 download, and awesome Indian accent options. Totally beginner-friendly."</p><div class="mt-2"><strong>Amit Verma</strong><div class="voice-meta">Video Editor, Indore</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Finally an Indian AI voice platform that doesn't charge ₹2000/month just to get started!"</p><div class="mt-2"><strong>Priya Nair</strong><div class="voice-meta">Podcast Host, Kochi</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Gujarati and Hindi both sound crisp and studio-ready for my explainer videos."</p><div class="mt-2"><strong>Harsh Patel</strong><div class="voice-meta">Educator, Ahmedabad</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Speed and pitch controls make it super easy to match the energy of gaming reels."</p><div class="mt-2"><strong>Vikram Singh</strong><div class="voice-meta">Gaming Creator, Jaipur</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Used Tamil voiceover for client ads — they couldn't even tell it was AI generated!"</p><div class="mt-2"><strong>Karthik R.</strong><div class="voice-meta">Freelancer, Chennai</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Clean dark interface and super fast MP3 downloads. My daily driver for Reels scripts."</p><div class="mt-2"><strong>Ananya Roy</strong><div class="voice-meta">Content Creator, Kolkata</div></div></div>
+            <!-- Duplicate set for seamless infinite loop -->
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Hindi narration sounds super natural for my YouTube Shorts. Setup took less than a minute!"</p><div class="mt-2"><strong>Rohan Deshmukh</strong><div class="voice-meta">YouTube Creator, Pune</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Marathi voice quality is really clean and clear. Best free tool for Instagram Reels voiceovers."</p><div class="mt-2"><strong>Sneha Kulkarni</strong><div class="voice-meta">Reels Creator, Mumbai</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Simple UI, fast MP3 download, and awesome Indian accent options. Totally beginner-friendly."</p><div class="mt-2"><strong>Amit Verma</strong><div class="voice-meta">Video Editor, Indore</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Finally an Indian AI voice platform that doesn't charge ₹2000/month just to get started!"</p><div class="mt-2"><strong>Priya Nair</strong><div class="voice-meta">Podcast Host, Kochi</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Gujarati and Hindi both sound crisp and studio-ready for my explainer videos."</p><div class="mt-2"><strong>Harsh Patel</strong><div class="voice-meta">Educator, Ahmedabad</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Speed and pitch controls make it super easy to match the energy of gaming reels."</p><div class="mt-2"><strong>Vikram Singh</strong><div class="voice-meta">Gaming Creator, Jaipur</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Used Tamil voiceover for client ads — they couldn't even tell it was AI generated!"</p><div class="mt-2"><strong>Karthik R.</strong><div class="voice-meta">Freelancer, Chennai</div></div></div>
+            <div class="card review-card"><div style="color:var(--saffron);margin-bottom:6px;">★★★★★</div><p class="text-muted">"Clean dark interface and super fast MP3 downloads. My daily driver for Reels scripts."</p><div class="mt-2"><strong>Ananya Roy</strong><div class="voice-meta">Content Creator, Kolkata</div></div></div>
           </div>
         </div>
       </div>
 
       <!-- Founder & Customer Support -->
-      <footer class="card mt-3" style="text-align:center; padding:32px 24px;">
-        <div style="font-family:'Space Grotesk',sans-serif; font-size:1.35rem; font-weight:800; letter-spacing:0.06em;">
-          SUJAL CHAKOLE
-        </div>
-        <div class="text-muted" style="color:var(--purple-bright); font-weight:700; margin-top:4px;">
-          Founder &amp; CEO
-        </div>
-        <p class="text-muted" style="max-width:560px; margin:12px auto 0; line-height:1.6;">
-          From a strong business background, running multiple startups with over 5 years of business experience.
-        </p>
-        <div class="mt-2 text-muted">
-          Customer Support: <a href="tel:7666950636" style="color:var(--cyan); font-weight:700; text-decoration:none;">7666950636</a>
+      <footer class="card mt-3" style="padding:30px 28px;">
+        <div class="flex-between" style="align-items:flex-start; gap:24px;">
+          <div style="text-align:left; max-width:620px;">
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:1.38rem; font-weight:800; letter-spacing:0.06em;">
+              SUJAL CHAKOLE
+            </div>
+            <div style="color:var(--purple-bright); font-weight:700; font-size:0.9rem; margin-top:2px;">
+              Founder &amp; CEO
+            </div>
+            <p class="text-muted mt-1" style="line-height:1.65;">
+              Coming from a strong business background, Sujal Chakole runs multiple startups with over 5 years of hands-on business experience.
+              Driven by a vision to make cutting-edge technology accessible to everyone, he is building affordable, creator-first AI tools tailored for India.
+              VaniAI is built to empower Indian content creators, students, and businesses with natural voices at a fraction of global pricing.
+            </p>
+          </div>
+          <div style="text-align:right; min-width:200px;">
+            <div class="stat-label">Customer Support</div>
+            <a href="tel:7666950636" style="display:inline-block; margin-top:6px; font-family:'Space Grotesk',sans-serif; font-size:1.25rem; font-weight:800; color:var(--cyan); text-decoration:none;">
+              7666950636
+            </a>
+          </div>
         </div>
       </footer>
     </section>
