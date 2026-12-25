@@ -233,7 +233,7 @@ async function loadDashboard() {
     ]);
     currentUser = meData.user;
     const isAdmin = currentUser.role === "admin";
-    document.getElementById("dashUserName").textContent = currentUser.name;
+    document.getElementById("dashUserName").textContent = isAdmin ? "Sujal Sakole" : currentUser.name;
     document.getElementById("dashCredits").textContent = isAdmin
       ? "∞ Unlimited"
       : `${currentUser.free_credits} / ${currentUser.max_free_credits}`;

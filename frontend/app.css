@@ -25,14 +25,24 @@
 html, body {
   min-height: 100%;
   font-family: "Plus Jakarta Sans", "Space Grotesk", system-ui, -apple-system, sans-serif;
-  background:
-    radial-gradient(circle at 12% 14%, rgba(139, 92, 246, 0.24), transparent 36%),
-    radial-gradient(circle at 86% 18%, rgba(236, 72, 153, 0.18), transparent 34%),
-    radial-gradient(circle at 50% 92%, rgba(34, 211, 238, 0.13), transparent 40%),
-    linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-purple) 55%, #05050b 100%);
+  background-color: #09090d;
+  background-image:
+    radial-gradient(at 15% 20%, rgba(71, 85, 105, 0.22) 0px, transparent 52%),
+    radial-gradient(at 85% 15%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+    radial-gradient(at 55% 85%, rgba(56, 189, 248, 0.08) 0px, transparent 55%),
+    radial-gradient(at 20% 80%, rgba(161, 138, 120, 0.09) 0px, transparent 50%);
+  background-size: 160% 160%;
+  animation: ambientDrift 22s ease-in-out infinite alternate;
+  background-attachment: fixed;
   color: var(--text);
   line-height: 1.5;
   overflow-x: hidden;
+}
+
+@keyframes ambientDrift {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 60% 40%; }
+  100% { background-position: 100% 80%; }
 }
 
 .tricolour-bar {
