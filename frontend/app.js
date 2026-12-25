@@ -683,3 +683,61 @@ function goToSlide(index) {
   if (sub) sub.textContent = heroSlides[currentSlide].sub;
   if (cta) cta.textContent = heroSlides[currentSlide].cta;
 }
+
+// ------------- Voice Cloning (Self-Hosted XTTS-v2) -------------
+async function handleVoiceClone(e) {
+  e.preventDefault();
+  const fileInput = document.getElementById("cloneSampleFile");
+  const text = document.getElementById("cloneText").value.trim();
+  const language = document.getElementById("cloneLanguage").value;
+  const consent = document.getElementById("cloneConsent").checked;
+  const statusEl = document.getElementById("cloneStatus");
+  const btn = document.getElementById("cloneBtn");
+
+  if (!fileInput.files.length) {
+    showToast("Please upload a 6–15 second voice sample.", "error");
+    return;
+  }
+  if (!text) {
+    showToast("Please enter the script to speak.", "error");
+    return;
+  }
+  if (!consent) {
+    showToast("Please confirm voice ownership/consent.", "error");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("speaker_wav", fileInput.files[0]);
+  formData.append("text", text);
+  formData.append("language", language);
+
+  btn.disabled = true;
+  statusEl.style.display = "block";
+  statusEl.textContent = "Connecting to self-hosted XTTS-v2 cloning service...";
+
+  try {
+    const resp = await fetch("/api/voice-cloning/synthesize", {
+      method: "POST",
+      headers: authToken ? { Authorization: `Bearer ${authToken}` } : {},
+      body: formData,
+    });
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.detail || `Cloning failed (${resp.status})`);
+    }
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    const audio = document.getElementById("cloneAudio");
+    audio.src = url;
+    document.getElementById("cloneDownloadBtn").href = url;
+    document.getElementById("cloneResultPlayer").style.display = "block";
+    statusEl.textContent = "Cloned voice generated successfully!";
+    showToast("Cloned audio ready!", "success");
+  } catch (err) {
+    statusEl.textContent = err.message;
+    showToast(err.message, "error");
+  } finally {
+    btn.disabled = false;
+  }
+}

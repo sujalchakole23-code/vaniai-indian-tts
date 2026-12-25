@@ -620,6 +620,56 @@ def delete_audio(audio_id: int, user: dict = Depends(get_current_user)):
     return {"message": "Audio deleted successfully."}
 
 
+# ----------------- Voice Cloning (Self-Hosted XTTS-v2) -----------------
+
+@app.post("/api/voice-cloning/synthesize")
+async def synthesize_cloned_voice(
+    text: str = Form(...),
+    language: str = Form("hi"),
+    speaker_wav: UploadFile = File(...),
+    user: dict = Depends(get_current_user),
+):
+    if user["role"] != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Voice Cloning is currently enabled for Admin testing only.",
+        )
+
+    endpoint = os.getenv("XTTS_ENDPOINT_URL", "").strip()
+    if not endpoint:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Self-hosted XTTS-v2 GPU server is not connected yet. "
+                "Start cloning_service/app.py on a free Google Colab/Kaggle GPU or RunPod, "
+                "then set XTTS_ENDPOINT_URL=http://<YOUR_GPU_URL>:8001/clone and restart the backend."
+            ),
+        )
+
+    audio_bytes = await speaker_wav.read()
+    if not audio_bytes:
+        raise HTTPException(status_code=400, detail="Uploaded voice sample is empty.")
+
+    try:
+        async with httpx.AsyncClient(timeout=120.0) as client:
+            resp = await client.post(
+                endpoint,
+                data={"text": text.strip(), "language": language},
+                files={"speaker_wav": (speaker_wav.filename or "sample.wav", audio_bytes, speaker_wav.content_type or "audio/wav")},
+            )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Could not reach XTTS-v2 service: {exc}")
+
+    if resp.status_code != 200:
+        raise HTTPException(status_code=502, detail=f"XTTS-v2 error ({resp.status_code}): {resp.text[:300]}")
+
+    return Response(
+        content=resp.content,
+        media_type=resp.headers.get("content-type", "audio/wav"),
+        headers={"Content-Disposition": 'attachment; filename="VaniAI_Cloned_Voice.wav"'},
+    )
+
+
 # ----------------- Admin Routes -----------------
 
 @app.get("/api/admin/overview")

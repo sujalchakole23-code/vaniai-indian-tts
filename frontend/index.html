@@ -371,29 +371,61 @@
       </div>
     </section>
 
-    <!-- VOICE CLONING (FUTURE) -->
+    <!-- VOICE CLONING (ADMIN / SELF-HOSTED XTTS-v2) -->
     <section id="view-cloning" class="view">
       <div class="card">
         <div class="flex-between">
-          <h2 class="section-title">Voice Cloning (Coming Soon)</h2>
-          <span class="badge-free" style="color:var(--saffron);border-color:rgba(255,153,51,0.4);background:rgba(255,153,51,0.12)">Disabled in Free Mode</span>
+          <div>
+            <h2 class="section-title">🧬 Voice Cloning Studio</h2>
+            <p class="section-sub">Self-hosted Coqui XTTS-v2 pipeline — zero third-party API fees.</p>
+          </div>
+          <span class="badge-free" style="color:var(--saffron);border-color:rgba(255,153,51,0.4);background:rgba(255,153,51,0.12)">Admin Testing</span>
         </div>
-        <p class="section-sub mt-1">
-          The platform architecture is ready for future consent-verified personal Voice Cloning. No paid API or ElevenLabs key is required right now.
-        </p>
-        <div class="grid-3 mt-2">
-          <div class="card" style="background:rgba(6,9,24,0.5)">
-            <h4>1. Consent First</h4>
-            <p class="text-muted mt-1">Only your own voice or voices with explicit authorization will ever be allowed.</p>
+
+        <form id="cloningForm" onsubmit="handleVoiceClone(event)" class="mt-2">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Upload Voice Sample (6–15 sec, .wav or .mp3)</label>
+              <input type="file" id="cloneSampleFile" accept=".wav,.mp3,audio/*" required style="padding:10px;background:rgba(5,5,11,0.85);border:1px solid var(--border);border-radius:14px;color:var(--text);width:100%" />
+            </div>
+            <div class="form-group">
+              <label>Target Language</label>
+              <select id="cloneLanguage">
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="en">English (India)</option>
+              </select>
+            </div>
           </div>
-          <div class="card" style="background:rgba(6,9,24,0.5)">
-            <h4>2. Record / Upload</h4>
-            <p class="text-muted mt-1">Future upload pipeline for clean voice samples to create a personal Indian AI voice.</p>
+
+          <div class="form-group">
+            <label>Script to Speak in Cloned Voice</label>
+            <textarea id="cloneText" class="script-box" style="min-height:140px" placeholder="नमस्ते! यह मेरी क्लोन की हुई AI आवाज़ है।"></textarea>
           </div>
-          <div class="card" style="background:rgba(6,9,24,0.5)">
-            <h4>3. Future Plan Ready</h4>
-            <p class="text-muted mt-1">Reserved for future Premium plan (₹149/month) — payments are completely disabled right now.</p>
+
+          <div class="form-group" style="display:flex;align-items:center;gap:10px">
+            <input type="checkbox" id="cloneConsent" required style="width:auto" />
+            <label for="cloneConsent" style="margin:0;cursor:pointer">I confirm this is my own voice or I have explicit permission to clone it.</label>
           </div>
+
+          <button type="submit" class="btn btn-primary" id="cloneBtn">🧬 Generate Cloned Audio</button>
+        </form>
+
+        <div id="cloneStatus" class="mt-2 text-muted" style="display:none"></div>
+
+        <div id="cloneResultPlayer" class="player-box" style="display:none">
+          <div class="flex-between">
+            <strong>Cloned Voice Output</strong>
+            <a id="cloneDownloadBtn" class="btn btn-green btn-sm" href="#" download="VaniAI_Cloned_Voice.wav">⬇ Download WAV</a>
+          </div>
+          <audio id="cloneAudio" controls></audio>
+        </div>
+
+        <div class="card mt-3" style="background:rgba(5,5,11,0.55)">
+          <h4>How to connect your Free GPU (Coqui XTTS-v2)</h4>
+          <p class="text-muted mt-1">
+            Run <code>cloning_service/app.py</code> on a free Google Colab / Kaggle T4 GPU (or RunPod), then start the backend with:
+            <br /><code>XTTS_ENDPOINT_URL=http://YOUR_GPU_URL:8001/clone uvicorn main:app --port 8000</code>
+          </p>
         </div>
       </div>
     </section>
