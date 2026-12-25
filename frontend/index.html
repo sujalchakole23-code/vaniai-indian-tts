@@ -431,33 +431,64 @@
       <div class="flex-between">
         <div>
           <h2 class="section-title">Hello, SUJAL CHAKOLE 👋</h2>
-          <p class="section-sub">Monitor users, audios, voices, languages, API logs & future subscription plans.</p>
+          <p class="section-sub">Clean admin control center — click any button below to open its section.</p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary btn-sm" onclick="showView('studio')">🎙️ Generate Free Audio (∞ Unlimited)</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="showView('studio')">🎙️ Text-to-Speech (∞ Unlimited)</button>
+          <button class="btn btn-green btn-sm" onclick="showView('cloning')">🧬 Voice Cloning (Admin)</button>
           <button class="btn btn-secondary btn-sm" onclick="loadAdminData()">↻ Refresh</button>
         </div>
       </div>
 
       <div class="grid-4 mt-2" id="adminStatsGrid"></div>
 
-      <div class="card mt-3">
+      <!-- Direct Admin Section Buttons -->
+      <div class="mt-3" style="display:flex;gap:10px;flex-wrap:wrap" id="adminTabBar">
+        <button class="btn btn-primary btn-sm admin-tab-btn" data-tab="users" onclick="switchAdminTab('users')">👥 Registered Users</button>
+        <button class="btn btn-secondary btn-sm admin-tab-btn" data-tab="voices" onclick="switchAdminTab('voices')">🎤 Manage Voices</button>
+        <button class="btn btn-secondary btn-sm admin-tab-btn" data-tab="plans" onclick="switchAdminTab('plans')">💎 Future Plans</button>
+        <button class="btn btn-secondary btn-sm admin-tab-btn" data-tab="features" onclick="switchAdminTab('features')">⚙️ Feature Status</button>
+        <button class="btn btn-secondary btn-sm admin-tab-btn" data-tab="logs" onclick="switchAdminTab('logs')">📊 API &amp; Logs</button>
+      </div>
+
+      <div class="card mt-2 admin-tab-panel" id="admin-panel-users">
         <h3>Registered Users</h3>
         <div class="table-wrap mt-1" id="adminUsersTable"></div>
       </div>
 
-      <div class="card mt-3">
+      <div class="card mt-2 admin-tab-panel" id="admin-panel-voices" style="display:none">
         <h3>Manage Voices</h3>
         <div class="table-wrap mt-1" id="adminVoicesTable"></div>
       </div>
 
-      <div class="card mt-3">
+      <div class="card mt-2 admin-tab-panel" id="admin-panel-plans" style="display:none">
         <h3>Future Subscription Plans (Inactive — Payments Disabled)</h3>
         <div class="grid-3 mt-2" id="adminPlansGrid"></div>
       </div>
 
-      <div class="card mt-3">
-        <h3>Recent API & Generation Logs</h3>
+      <div class="card mt-2 admin-tab-panel" id="admin-panel-features" style="display:none">
+        <h3>Platform Feature Status</h3>
+        <div class="grid-3 mt-2">
+          <div class="card" style="background:rgba(5,5,11,0.55)">
+            <strong>Free Mode</strong>
+            <div class="badge-free mt-1">● Active</div>
+            <p class="text-muted mt-1">New users get 3 free audio generations (900 chars).</p>
+          </div>
+          <div class="card" style="background:rgba(5,5,11,0.55)">
+            <strong>Voice Cloning (Admin Access)</strong>
+            <div class="badge-free mt-1" style="color:var(--saffron);border-color:rgba(255,122,24,0.4);background:rgba(255,122,24,0.12)">● UI Unlocked for Admin</div>
+            <p class="text-muted mt-1">Connect a real cloning model/API (XTTS-v2 / ElevenLabs) to synthesize cloned audio.</p>
+          </div>
+          <div class="card" style="background:rgba(5,5,11,0.55)">
+            <strong>Payments (Razorpay)</strong>
+            <div class="badge-free mt-1" style="color:var(--text-muted);border-color:var(--border);background:transparent">○ Disabled</div>
+            <p class="text-muted mt-1">Plans (₹49 / ₹99 / ₹149) are saved and ready for future launch.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-2 admin-tab-panel" id="admin-panel-logs" style="display:none">
+        <h3>Recent API &amp; Generation Logs</h3>
         <div class="table-wrap mt-1" id="adminLogsTable"></div>
       </div>
     </section>

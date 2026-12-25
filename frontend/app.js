@@ -597,6 +597,17 @@ async function loadAdminData() {
   }
 }
 
+function switchAdminTab(tab) {
+  document.querySelectorAll(".admin-tab-panel").forEach(p => {
+    p.style.display = p.id === `admin-panel-${tab}` ? "block" : "none";
+  });
+  document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+    const active = btn.dataset.tab === tab;
+    btn.classList.toggle("btn-primary", active);
+    btn.classList.toggle("btn-secondary", !active);
+  });
+}
+
 async function toggleAdminVoice(voiceId, enabled) {
   try {
     await apiFetch(`/api/admin/voices/${voiceId}`, {
