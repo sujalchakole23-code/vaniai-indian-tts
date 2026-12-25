@@ -233,7 +233,7 @@
         <div class="card">
           <div class="stat-label">Remaining Free Credits</div>
           <div class="stat-value stat-saffron" id="dashCredits">3</div>
-          <div class="text-muted">Max 1 min per audio</div>
+          <div class="text-muted" id="dashCreditSub">Max 1 min per audio</div>
         </div>
         <div class="card">
           <div class="stat-label">Supported Languages</div>
@@ -276,9 +276,9 @@
         <div class="card">
           <div class="flex-between">
             <label style="margin:0">Your Script</label>
-            <span class="text-muted"><span id="charCount">0</span> / 900 chars</span>
+            <span class="text-muted"><span id="charCount">0</span> / <span id="charLimitLabel">900</span> chars</span>
           </div>
-          <textarea id="scriptInput" class="script-box mt-1" maxlength="900"
+          <textarea id="scriptInput" class="script-box mt-1"
             placeholder="नमस्ते दोस्तों! आज के वीडियो में हम बात करेंगे कि भारत में AI टेक्नोलॉजी कैसे आगे बढ़ रही है..."></textarea>
 
           <div class="flex-between mt-2">

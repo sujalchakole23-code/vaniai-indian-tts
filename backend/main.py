@@ -177,7 +177,7 @@ class ChangePasswordRequest(BaseModel):
 
 
 class GenerateTTSRequest(BaseModel):
-    text: str = Field(..., min_length=1, max_length=2000)
+    text: str = Field(..., min_length=1, max_length=20000)
     language_code: str
     voice_id: str
     speed: float = Field(default=1.0, ge=0.5, le=2.0)

@@ -237,6 +237,8 @@ async function loadDashboard() {
     document.getElementById("dashCredits").textContent = isAdmin
       ? "∞ Unlimited"
       : `${currentUser.free_credits} / ${currentUser.max_free_credits}`;
+    const subEl = document.getElementById("dashCreditSub");
+    if (subEl) subEl.textContent = isAdmin ? "No duration limit (Admin)" : "Max 1 min per audio";
     document.getElementById("dashLangCount").textContent = langData.languages.length;
     document.getElementById("dashVoiceCount").textContent = voiceData.voices.length;
     document.getElementById("dashAudioCount").textContent = meData.total_generated;
@@ -267,10 +269,13 @@ async function loadDashboard() {
 // ------------- TTS Studio -------------
 
 async function loadStudioData() {
+  const isAdmin = currentUser && currentUser.role === "admin";
   document.getElementById("studioCredits").textContent =
-    currentUser && currentUser.role === "admin"
-      ? "∞ Unlimited (Admin)"
-      : (currentUser ? currentUser.free_credits : 0);
+    isAdmin ? "∞ Unlimited (Admin)" : (currentUser ? currentUser.free_credits : 0);
+  const scriptEl = document.getElementById("scriptInput");
+  const limitEl = document.getElementById("charLimitLabel");
+  if (scriptEl) scriptEl.maxLength = isAdmin ? 20000 : 900;
+  if (limitEl) limitEl.textContent = isAdmin ? "20000" : "900";
   try {
     const [langData, voiceData] = await Promise.all([
       apiFetch("/api/languages"),
