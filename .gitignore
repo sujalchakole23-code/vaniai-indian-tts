@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+backend/data/*.db
+backend/audio/*.mp3
+backend/audio/previews/*.mp3
+.env
+.DS_Store

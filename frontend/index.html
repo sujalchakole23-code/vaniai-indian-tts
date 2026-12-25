@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaniAI — India's AI Voice Generator Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="tricolour-bar"></div>
+
+  <header class="navbar">
+    <div class="brand" onclick="showView(currentUser ? 'dashboard' : 'home')">
+      <div class="brand-mark">व</div>
+      <div>
+        VaniAI
+        <span class="brand-sub">Made for India</span>
+      </div>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <button class="nav-btn" data-view="home" onclick="showView('home')">Home</button>
+      <button class="nav-btn auth-only" data-view="dashboard" onclick="showView('dashboard')" style="display:none">Dashboard</button>
+      <button class="nav-btn auth-only" data-view="studio" onclick="showView('studio')" style="display:none">Text-to-Speech</button>
+      <button class="nav-btn auth-only" data-view="history" onclick="showView('history')" style="display:none">My Audio</button>
+      <button class="nav-btn auth-only" data-view="cloning" onclick="showView('cloning')" style="display:none">Voice Cloning</button>
+      <button class="nav-btn admin-only" data-view="admin" onclick="showView('admin')" style="display:none">Admin</button>
+      <span class="badge-free">● FREE MODE</span>
+      <button class="btn btn-secondary btn-sm guest-only" onclick="showAuth('login')">Login</button>
+      <button class="btn btn-primary btn-sm guest-only" onclick="showAuth('signup')">Start Free</button>
+      <button class="nav-btn auth-only" data-view="account" onclick="showView('account')" style="display:none">Account</button>
+      <button class="btn btn-secondary btn-sm auth-only" onclick="handleLogout()" style="display:none">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HOME / LANDING -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-eyebrow">🇮🇳 India's Free AI Voice Generator</div>
+        <h1>Turn Your Script Into <span class="gradient-india">Natural Indian Voices</span></h1>
+        <p>Create studio-quality Hindi, Marathi, Indian English, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam & Urdu voiceovers in seconds. Built for creators, educators & businesses.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="currentUser ? showView('studio') : showAuth('signup')">🎙️ Generate Free Audio</button>
+          <button class="btn btn-secondary" onclick="showAuth('login')">Login to Studio</button>
+        </div>
+
+        <div class="waveform" aria-hidden="true">
+          <span style="height:18px"></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="pill-row" id="homeLanguagePills">
+          <span class="pill">हिन्दी Hindi</span>
+          <span class="pill">मराठी Marathi</span>
+          <span class="pill">Indian English</span>
+          <span class="pill">தமிழ் Tamil</span>
+          <span class="pill">తెలుగు Telugu</span>
+          <span class="pill">বাংলা Bengali</span>
+          <span class="pill">ગુજરાતી Gujarati</span>
+          <span class="pill">ಕನ್ನಡ Kannada</span>
+          <span class="pill">മലയാളം Malayalam</span>
+          <span class="pill">اردو Urdu</span>
+        </div>
+      </div>
+
+      <div class="grid-3 mt-3">
+        <div class="card">
+          <h3>1. Paste Your Script</h3>
+          <p class="text-muted mt-1">Write or paste scripts for YouTube, Reels, podcasts, or explainer videos in your preferred Indian language.</p>
+        </div>
+        <div class="card">
+          <h3>2. Choose an AI Voice</h3>
+          <p class="text-muted mt-1">Preview real male & female Indian neural voices, adjust speech speed and pitch for the right delivery.</p>
+        </div>
+        <div class="card">
+          <h3>3. Download MP3 Free</h3>
+          <p class="text-muted mt-1">Every new user gets 3 free audio generations (up to 1 minute each) with instant MP3 download — no card or UPI needed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTH -->
+    <section id="view-auth" class="view">
+      <div class="auth-wrap card">
+        <div class="flex-between">
+          <h2 class="section-title" id="authTitle">Welcome Back</h2>
+          <span class="badge-free">No Payment Needed</span>
+        </div>
+        <p class="section-sub" id="authSub">Log in to access your VaniAI studio and free credits.</p>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Login</button>
+          <button type="button" class="btn btn-secondary mt-2" style="width:100%" onclick="handleGoogleInfo()">Continue with Google</button>
+          <div class="flex-between mt-2 text-muted">
+            <a href="#" onclick="showAuth('forgot'); return false;" style="color:var(--saffron)">Forgot password?</a>
+            <a href="#" onclick="showAuth('signup'); return false;" style="color:var(--purple-bright)">Create free account</a>
+          </div>
+        </form>
+
+        <form id="signupForm" onsubmit="handleSignup(event)" style="display:none">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="signupName" placeholder="Aarav Sharma" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="signupEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Password (min 6 characters)</label>
+            <input type="password" id="signupPassword" minlength="6" placeholder="Create a strong password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Create Free Account (3 Credits)</button>
+          <div class="mt-2 text-muted" style="text-align:center">
+            Already have an account? <a href="#" onclick="showAuth('login'); return false;" style="color:var(--saffron)">Log in</a>
+          </div>
+        </form>
+
+        <form id="forgotForm" onsubmit="handleForgotPassword(event)" style="display:none">
+          <div class="form-group">
+            <label>Registered Email</label>
+            <input type="email" id="forgotEmail" placeholder="you@example.com" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Generate Reset Token</button>
+          <div id="resetTokenBox" style="display:none" class="mt-2">
+            <div class="form-group">
+              <label>Reset Token</label>
+              <input type="text" id="resetTokenInput" required />
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" id="resetNewPassword" minlength="6" placeholder="New password" />
+            </div>
+            <button type="button" class="btn btn-green" style="width:100%" onclick="handleResetPassword()">Reset Password</button>
+          </div>
+          <div class="mt-2 text-muted" style="text-align:center">
+            <a href="#" onclick="showAuth('login'); return false;" style="color:var(--saffron)">Back to Login</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view">
+      <div class="flex-between">
+        <div>
+          <h2 class="section-title">Namaste, <span id="dashUserName">Creator</span> 🙏</h2>
+          <p class="section-sub">Ready to turn your script into natural Indian AI speech?</p>
+        </div>
+        <button class="btn btn-primary" onclick="showView('studio')">🎙️ Open Text-to-Speech</button>
+      </div>
+
+      <div class="grid-4 mt-2">
+        <div class="card">
+          <div class="stat-label">Remaining Free Credits</div>
+          <div class="stat-value stat-saffron" id="dashCredits">3</div>
+          <div class="text-muted">Max 1 min per audio</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Supported Languages</div>
+          <div class="stat-value stat-green" id="dashLangCount">10</div>
+          <div class="text-muted">Verified Indian voices</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Available Voices</div>
+          <div class="stat-value stat-purple" id="dashVoiceCount">20</div>
+          <div class="text-muted">Male & Female neural</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Your Audios</div>
+          <div class="stat-value" id="dashAudioCount">0</div>
+          <div class="text-muted">Saved in My Audio</div>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="flex-between">
+          <h3>Recent Audio History</h3>
+          <button class="btn btn-secondary btn-sm" onclick="showView('history')">View All</button>
+        </div>
+        <div id="dashRecentList" class="mt-2 text-muted">No audios generated yet. Open Text-to-Speech to create your first voiceover!</div>
+      </div>
+    </section>
+
+    <!-- TEXT TO SPEECH STUDIO -->
+    <section id="view-studio" class="view">
+      <div class="flex-between">
+        <div>
+          <h2 class="section-title">Text-to-Speech Studio</h2>
+          <p class="section-sub">Paste your script → choose language & voice → generate real MP3 audio.</p>
+        </div>
+        <div class="badge-free">Credits Left: <span id="studioCredits">3</span></div>
+      </div>
+
+      <div class="studio-grid mt-2">
+        <!-- Left: Script & Generate -->
+        <div class="card">
+          <div class="flex-between">
+            <label style="margin:0">Your Script</label>
+            <span class="text-muted"><span id="charCount">0</span> / 900 chars</span>
+          </div>
+          <textarea id="scriptInput" class="script-box mt-1" maxlength="900"
+            placeholder="नमस्ते दोस्तों! आज के वीडियो में हम बात करेंगे कि भारत में AI टेक्नोलॉजी कैसे आगे बढ़ रही है..."></textarea>
+
+          <div class="flex-between mt-2">
+            <button class="btn btn-secondary btn-sm" onclick="clearScript()">Clear Text</button>
+            <button class="btn btn-primary" id="generateBtn" onclick="handleGenerateAudio()">
+              ✨ Generate Audio
+            </button>
+          </div>
+
+          <div id="genProgress" style="display:none" class="mt-2 text-muted">
+            <div class="waveform" style="height:28px;margin:8px 0">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            Generating real AI speech... please wait a few seconds.
+          </div>
+
+          <div id="resultPlayer" class="player-box" style="display:none">
+            <div class="flex-between">
+              <div>
+                <strong id="resultTitle">Generated Audio</strong>
+                <div class="voice-meta" id="resultMeta"></div>
+              </div>
+              <a id="resultDownloadBtn" class="btn btn-green btn-sm" href="#" download>⬇ Download MP3</a>
+            </div>
+            <audio id="resultAudio" controls></audio>
+          </div>
+        </div>
+
+        <!-- Right: Language, Voices & Controls -->
+        <div class="card">
+          <div class="form-group">
+            <label>Select Indian Language</label>
+            <select id="languageSelect" onchange="renderVoicesForLanguage()"></select>
+          </div>
+
+          <div class="form-group">
+            <label>Select AI Voice (click Preview to listen)</label>
+            <div id="voiceList"></div>
+          </div>
+
+          <div class="form-group mt-2">
+            <label>Speech Speed: <strong id="speedLabel">1.0x</strong></label>
+            <input type="range" id="speedSlider" min="0.5" max="2.0" step="0.1" value="1.0"
+              oninput="document.getElementById('speedLabel').textContent = this.value + 'x'" />
+          </div>
+
+          <div class="form-group">
+            <label>Pitch Adjustment: <strong id="pitchLabel">0 Hz</strong></label>
+            <input type="range" id="pitchSlider" min="-10" max="10" step="1" value="0"
+              oninput="document.getElementById('pitchLabel').textContent = this.value + ' Hz'" />
+          </div>
+
+          <div class="form-group">
+            <label>Speaking Style</label>
+            <select id="styleSelect">
+              <option value="neutral">Natural / Balanced</option>
+              <option value="narration">Professional Narration</option>
+              <option value="storytelling">Storytelling</option>
+              <option value="conversational">Conversational</option>
+            </select>
+          </div>
+
+          <audio id="previewAudio" style="display:none"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY AUDIO HISTORY -->
+    <section id="view-history" class="view">
+      <h2 class="section-title">My Audio History</h2>
+      <p class="section-sub">Listen, download MP3, or delete your previously generated voiceovers.</p>
+      <div class="card">
+        <div id="historyContainer" class="text-muted">Loading your audio history...</div>
+      </div>
+    </section>
+
+    <!-- VOICE CLONING (FUTURE) -->
+    <section id="view-cloning" class="view">
+      <div class="card">
+        <div class="flex-between">
+          <h2 class="section-title">Voice Cloning (Coming Soon)</h2>
+          <span class="badge-free" style="color:var(--saffron);border-color:rgba(255,153,51,0.4);background:rgba(255,153,51,0.12)">Disabled in Free Mode</span>
+        </div>
+        <p class="section-sub mt-1">
+          The platform architecture is ready for future consent-verified personal Voice Cloning. No paid API or ElevenLabs key is required right now.
+        </p>
+        <div class="grid-3 mt-2">
+          <div class="card" style="background:rgba(6,9,24,0.5)">
+            <h4>1. Consent First</h4>
+            <p class="text-muted mt-1">Only your own voice or voices with explicit authorization will ever be allowed.</p>
+          </div>
+          <div class="card" style="background:rgba(6,9,24,0.5)">
+            <h4>2. Record / Upload</h4>
+            <p class="text-muted mt-1">Future upload pipeline for clean voice samples to create a personal Indian AI voice.</p>
+          </div>
+          <div class="card" style="background:rgba(6,9,24,0.5)">
+            <h4>3. Future Plan Ready</h4>
+            <p class="text-muted mt-1">Reserved for future Premium plan (₹149/month) — payments are completely disabled right now.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="view-account" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title">My Account</h2>
+          <p class="section-sub">Update your profile details.</p>
+          <form onsubmit="handleUpdateProfile(event)">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="accName" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="accEmail" disabled />
+            </div>
+            <div class="form-group">
+              <label>Remaining Free Credits</label>
+              <input type="text" id="accCredits" disabled />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Change Password</h2>
+          <p class="section-sub">Keep your account secure.</p>
+          <form onsubmit="handleChangePassword(event)">
+            <div class="form-group">
+              <label>Current Password</label>
+              <input type="password" id="currPass" required />
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" id="newPass" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-secondary">Update Password</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="view-admin" class="view">
+      <div class="flex-between">
+        <div>
+          <h2 class="section-title">Admin Panel</h2>
+          <p class="section-sub">Monitor users, audios, voices, languages, API logs & future subscription plans.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="loadAdminData()">↻ Refresh</button>
+      </div>
+
+      <div class="grid-4 mt-2" id="adminStatsGrid"></div>
+
+      <div class="card mt-3">
+        <h3>Registered Users</h3>
+        <div class="table-wrap mt-1" id="adminUsersTable"></div>
+      </div>
+
+      <div class="card mt-3">
+        <h3>Manage Voices</h3>
+        <div class="table-wrap mt-1" id="adminVoicesTable"></div>
+      </div>
+
+      <div class="card mt-3">
+        <h3>Future Subscription Plans (Inactive — Payments Disabled)</h3>
+        <div class="grid-3 mt-2" id="adminPlansGrid"></div>
+      </div>
+
+      <div class="card mt-3">
+        <h3>Recent API & Generation Logs</h3>
+        <div class="table-wrap mt-1" id="adminLogsTable"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
