@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/app.css?v=3" />
+  <link rel="stylesheet" href="/static/app.css?v=4" />
 </head>
 <body>
   <div class="tricolour-bar"></div>
@@ -39,10 +39,41 @@
   <main class="container">
     <!-- HOME / LANDING -->
     <section id="view-home" class="view active">
-      <div class="hero">
-        <div class="hero-eyebrow">🇮🇳 India's Free AI Voice Generator</div>
+      <!-- TOP AUTO-ROTATING BANNER (Santa + Snowfall + Offers) -->
+      <div class="top-banner-wrap" id="homeCarousel">
+        <div class="hero-bg-slide slide-xmas active" data-slide="0">
+          <img src="/static/santa_banner.jpg" alt="Santa Claus Christmas Special" class="santa-bg-img" />
+          <div class="snowflakes" aria-hidden="true">
+            <span>❄</span><span>❅</span><span>❄</span><span>❆</span><span>❄</span>
+            <span>❅</span><span>❄</span><span>❆</span><span>❄</span><span>❅</span>
+          </div>
+        </div>
+        <div class="hero-bg-slide slide-studio" data-slide="1"></div>
+        <div class="hero-bg-slide slide-reviews" data-slide="2"></div>
+        <div class="hero-bg-overlay"></div>
+
+        <button class="carousel-arrow prev" onclick="goToSlide(currentSlide - 1)" aria-label="Previous slide">‹</button>
+        <button class="carousel-arrow next" onclick="goToSlide(currentSlide + 1)" aria-label="Next slide">›</button>
+
+        <div class="top-banner-content">
+          <div class="hero-eyebrow" id="heroSlideBadge">🎄 Christmas Special: 10 Days Free For Everyone!</div>
+          <h2 class="banner-title" id="heroSlideTitle">Ho Ho Ho! Free AI Voices For 10 Days 🎅</h2>
+          <p class="banner-sub" id="heroSlideSub">Celebrate Christmas with VaniAI! Create Hindi, Marathi &amp; regional AI voiceovers totally free for the next 10 days — zero card, zero UPI.</p>
+          <div class="mt-2">
+            <button class="btn btn-primary" onclick="currentUser ? showView('studio') : showAuth('signup')">Claim Free Christmas Access</button>
+          </div>
+          <div class="carousel-dots" id="carouselDots">
+            <button class="dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+            <button class="dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+            <button class="dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN HERO HEADLINE (Placed cleanly below the top banner) -->
+      <div class="hero mt-2">
         <h1>Turn Your Script Into <span class="gradient-india">Natural Indian Voices</span></h1>
-        <p>Create studio-quality Hindi, Marathi, Indian English, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam & Urdu voiceovers in seconds. Built for creators, educators & businesses.</p>
+        <p>Create studio-quality Hindi, Marathi, Indian English, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam &amp; Urdu voiceovers in seconds. Built for creators, educators &amp; businesses.</p>
         <div class="hero-cta">
           <button class="btn btn-primary" onclick="currentUser ? showView('studio') : showAuth('signup')">🎙️ Generate Free Audio</button>
           <button class="btn btn-secondary" onclick="showAuth('login')">Login to Studio</button>
@@ -79,40 +110,6 @@
         <div class="card">
           <h3>3. Download MP3 Free</h3>
           <p class="text-muted mt-1">Every new user gets 3 free audio generations (up to 1 minute each) with instant MP3 download — no card or UPI needed.</p>
-        </div>
-      </div>
-
-      <!-- Auto-Rotating 3-Slide Hero Carousel -->
-      <div class="carousel-wrap mt-3" id="homeCarousel">
-        <div class="carousel-track" id="carouselTrack">
-          <!-- Slide 1: Christmas Offer -->
-          <div class="carousel-slide slide-xmas">
-            <span class="hero-eyebrow" style="margin-bottom:12px;">🎄 Christmas Special Offer</span>
-            <h2 class="section-title" style="font-size:2rem;">10 Days Free Audio Generation For Everyone!</h2>
-            <p class="section-sub" style="margin:8px auto 20px; max-width:580px;">Celebrate Christmas with VaniAI! Create Hindi, Marathi &amp; regional AI voiceovers totally free for the next 10 days — zero card, zero UPI.</p>
-            <button class="btn btn-primary" onclick="currentUser ? showView('studio') : showAuth('signup')">Claim Free Christmas Access</button>
-          </div>
-
-          <!-- Slide 2: Built for Indian Creators -->
-          <div class="carousel-slide slide-studio">
-            <span class="hero-eyebrow" style="margin-bottom:12px;">⚡ Built for Gen-Z Creators</span>
-            <h2 class="section-title" style="font-size:2rem;">10+ Indian Languages. 20 Neural Voices.</h2>
-            <p class="section-sub" style="margin:8px auto 20px; max-width:580px;">Turn your Reels, YouTube Shorts, and podcast scripts into crisp, natural MP3 voiceovers in seconds.</p>
-            <button class="btn btn-primary" onclick="currentUser ? showView('studio') : showAuth('signup')">Try Text-to-Speech Now</button>
-          </div>
-
-          <!-- Slide 3: Creator Thoughts & Reviews -->
-          <div class="carousel-slide slide-reviews">
-            <span class="hero-eyebrow" style="margin-bottom:12px;">★★★★★ Loved by Creators</span>
-            <h2 class="section-title" style="font-size:1.85rem;">“Best free Indian AI voice studio for Reels &amp; Shorts!”</h2>
-            <p class="section-sub" style="margin:8px auto 20px; max-width:580px;">“Super clean UI, natural Hindi &amp; Marathi voices, and instant MP3 downloads.” — Rohan Deshmukh, Pune</p>
-            <button class="btn btn-secondary" onclick="showAuth('signup')">Join Free Today</button>
-          </div>
-        </div>
-        <div class="carousel-dots" id="carouselDots">
-          <button class="dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
-          <button class="dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
-          <button class="dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
         </div>
       </div>
 
@@ -464,6 +461,6 @@
   </main>
 
   <div id="toast"></div>
-  <script src="/static/app.js?v=3"></script>
+  <script src="/static/app.js?v=4"></script>
 </body>
 </html>

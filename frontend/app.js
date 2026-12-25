@@ -627,22 +627,38 @@ async function initApp() {
 
 initApp();
 
-// ------------- Auto-Rotating Carousel -------------
+// ------------- Auto-Rotating Hero Background Banner -------------
 let currentSlide = 0;
-const totalSlides = 3;
+const heroSlides = [
+  {
+    badge: "🎄 Christmas Special: 10 Days Free For Everyone!",
+    title: "Ho Ho Ho! Free AI Voices For 10 Days 🎅",
+    sub: "Celebrate Christmas with VaniAI! Create Hindi, Marathi & regional AI voiceovers totally free for the next 10 days — zero card, zero UPI.",
+  },
+  {
+    badge: "⚡ Built for Gen-Z Indian Creators",
+    title: "10+ Indian Languages. 20 Neural Voices.",
+    sub: "Turn your Reels, YouTube Shorts, and podcast scripts into crisp, natural MP3 audio in seconds.",
+  },
+  {
+    badge: "★★★★★ Loved by Creators Across India",
+    title: "“Best free Indian AI voice studio!”",
+    sub: "“Super clean UI, natural Hindi & Marathi voices, and instant MP3 downloads.” — Rohan Deshmukh, Pune",
+  },
+];
 
 function goToSlide(index) {
-  currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
-  const track = document.getElementById("carouselTrack");
-  if (track) track.style.transform = `translateX(-${currentSlide * 100}%)`;
+  currentSlide = ((index % heroSlides.length) + heroSlides.length) % heroSlides.length;
+  document.querySelectorAll(".hero-bg-slide").forEach((el, i) => {
+    el.classList.toggle("active", i === currentSlide);
+  });
   document.querySelectorAll("#carouselDots .dot").forEach((dot, i) => {
     dot.classList.toggle("active", i === currentSlide);
   });
+  const badge = document.getElementById("heroSlideBadge");
+  const title = document.getElementById("heroSlideTitle");
+  const sub = document.getElementById("heroSlideSub");
+  if (badge) badge.textContent = heroSlides[currentSlide].badge;
+  if (title) title.textContent = heroSlides[currentSlide].title;
+  if (sub) sub.textContent = heroSlides[currentSlide].sub;
 }
-
-setInterval(() => {
-  const home = document.getElementById("view-home");
-  if (home && home.classList.contains("active")) {
-    goToSlide(currentSlide + 1);
-  }
-}, 4500);

@@ -465,47 +465,69 @@ th { color: var(--text-muted); font-weight: 700; text-transform: uppercase; font
 .mt-3 { margin-top: 24px; }
 .text-muted { color: var(--text-muted); font-size: 0.88rem; }
 
-/* Auto-Rotating Carousel */
-.carousel-wrap {
+/* Auto-Rotating Hero Background Banner */
+.hero-banner-wrap {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-accent);
-  box-shadow: var(--shadow);
+  border-radius: 28px;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  max-width: 100%;
+  padding: 64px 28px 54px;
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.55);
 }
 
-.carousel-track {
-  display: flex;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  width: 100%;
+.hero-bg-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.9s ease, transform 1.2s ease;
+  z-index: 0;
 }
 
-.carousel-slide {
-  min-width: 100%;
-  padding: 46px 28px 56px;
-  text-align: center;
-  backdrop-filter: blur(18px);
+.hero-bg-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(5, 5, 11, 0.35), rgba(5, 5, 11, 0.72));
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
 }
 
 .slide-xmas {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(16, 185, 129, 0.2), rgba(139, 92, 246, 0.24));
+  background:
+    radial-gradient(circle at 18% 20%, rgba(239, 68, 68, 0.55), transparent 45%),
+    radial-gradient(circle at 82% 24%, rgba(16, 185, 129, 0.48), transparent 45%),
+    linear-gradient(135deg, #1b0a14, #091d19, #120b2d);
 }
 
 .slide-studio {
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(236, 72, 153, 0.22), rgba(34, 211, 238, 0.18));
+  background:
+    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.58), transparent 46%),
+    radial-gradient(circle at 80% 75%, rgba(236, 72, 153, 0.48), transparent 45%),
+    linear-gradient(135deg, #12092e, #200a2c, #081826);
 }
 
 .slide-reviews {
-  background: linear-gradient(135deg, rgba(255, 122, 24, 0.22), rgba(139, 92, 246, 0.22), rgba(16, 185, 129, 0.16));
+  background:
+    radial-gradient(circle at 18% 75%, rgba(255, 122, 24, 0.52), transparent 46%),
+    radial-gradient(circle at 82% 20%, rgba(34, 211, 238, 0.42), transparent 45%),
+    linear-gradient(135deg, #1e1008, #140b29, #061c24);
 }
 
 .carousel-dots {
-  position: absolute;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
+  justify-content: center;
   gap: 8px;
+  margin-top: 26px;
 }
 
 .carousel-dots .dot {
@@ -522,3 +544,114 @@ th { color: var(--text-muted); font-weight: 700; text-transform: uppercase; font
   width: 28px;
   background: linear-gradient(90deg, var(--saffron), var(--pink), var(--cyan));
 }
+
+/* Top Santa Snowfall Banner */
+.top-banner-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  min-height: 310px;
+  display: flex;
+  align-items: center;
+  padding: 40px 36px;
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.6);
+}
+
+.santa-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.top-banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  text-align: left;
+}
+
+.banner-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.banner-sub {
+  color: #e4e4e7;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+/* Falling Snow Animation */
+.snowflakes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.snowflakes span {
+  position: absolute;
+  top: -10%;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.1rem;
+  animation: snowfall linear infinite;
+}
+
+.snowflakes span:nth-child(1) { left: 6%;  animation-duration: 7s;  animation-delay: 0s;   font-size: 0.9rem; }
+.snowflakes span:nth-child(2) { left: 16%; animation-duration: 9s;  animation-delay: 1.2s; font-size: 1.3rem; }
+.snowflakes span:nth-child(3) { left: 28%; animation-duration: 6s;  animation-delay: 0.5s; font-size: 0.8rem; }
+.snowflakes span:nth-child(4) { left: 40%; animation-duration: 10s; animation-delay: 2s;   font-size: 1.2rem; }
+.snowflakes span:nth-child(5) { left: 52%; animation-duration: 8s;  animation-delay: 0.8s; font-size: 1rem; }
+.snowflakes span:nth-child(6) { left: 64%; animation-duration: 7.5s;animation-delay: 1.5s; font-size: 1.4rem; }
+.snowflakes span:nth-child(7) { left: 74%; animation-duration: 9.5s;animation-delay: 0.2s; font-size: 0.85rem; }
+.snowflakes span:nth-child(8) { left: 82%; animation-duration: 6.5s;animation-delay: 2.3s; font-size: 1.15rem; }
+.snowflakes span:nth-child(9) { left: 90%; animation-duration: 8.5s;animation-delay: 1s;   font-size: 0.95rem; }
+.snowflakes span:nth-child(10){ left: 96%; animation-duration: 7s;  animation-delay: 1.8s; font-size: 1.25rem; }
+
+@keyframes snowfall {
+  0%   { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0.9; }
+  50%  { transform: translateY(160px) translateX(14px) rotate(180deg); opacity: 0.7; }
+  100% { transform: translateY(340px) translateX(-10px) rotate(360deg); opacity: 0; }
+}
+
+@media (max-width: 720px) {
+  .top-banner-wrap { padding: 32px 20px; min-height: 280px; }
+  .top-banner-content { max-width: 100%; }
+}
+
+/* Manual Carousel Arrow Buttons */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(5, 5, 11, 0.65);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.carousel-arrow:hover {
+  background: rgba(139, 92, 246, 0.65);
+  border-color: var(--purple-bright);
+}
+
+.carousel-arrow.prev { left: 14px; }
+.carousel-arrow.next { right: 14px; }
