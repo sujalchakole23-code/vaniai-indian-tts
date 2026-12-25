@@ -105,9 +105,9 @@ SEED_PLANS = [
         49,
         "monthly",
         json.dumps([
-            "Basic Indian voices",
-            "Standard Text-to-Speech",
-            "Basic MP3 audio downloads",
+            "Normal Text-to-Speech (all standard Indian voices)",
+            "Unlimited duration audio generation for 1 month",
+            "MP3 audio downloads",
         ]),
         0,  # Inactive in FREE MODE
     ),
@@ -117,11 +117,10 @@ SEED_PLANS = [
         99,
         "monthly",
         json.dumps([
-            "Everything in Basic",
-            "Larger voice library",
-            "Advanced voice controls",
-            "Emotion & speaking styles where supported",
-            "Higher usage limits",
+            "Everything in Basic (₹49)",
+            "Personal Voice Cloning (consent-verified)",
+            "Use cloned voice in Text-to-Speech",
+            "Larger voice library & advanced controls",
         ]),
         0,  # Inactive in FREE MODE
     ),
@@ -131,11 +130,10 @@ SEED_PLANS = [
         149,
         "monthly",
         json.dumps([
-            "Everything in Advanced",
-            "Personal Voice Cloning (consent-verified)",
+            "Everything in Advanced (₹99)",
             "Multiple speaker dialogue",
-            "Premium voices",
-            "Higher usage limits & priority generation",
+            "Premium voices & priority generation",
+            "Higher usage limits",
         ]),
         0,  # Inactive in FREE MODE
     ),
