@@ -626,3 +626,23 @@ async function initApp() {
 }
 
 initApp();
+
+// ------------- Auto-Rotating Carousel -------------
+let currentSlide = 0;
+const totalSlides = 3;
+
+function goToSlide(index) {
+  currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+  const track = document.getElementById("carouselTrack");
+  if (track) track.style.transform = `translateX(-${currentSlide * 100}%)`;
+  document.querySelectorAll("#carouselDots .dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === currentSlide);
+  });
+}
+
+setInterval(() => {
+  const home = document.getElementById("view-home");
+  if (home && home.classList.contains("active")) {
+    goToSlide(currentSlide + 1);
+  }
+}, 4500);

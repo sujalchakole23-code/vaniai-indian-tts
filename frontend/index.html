@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/app.css" />
+  <link rel="stylesheet" href="/static/app.css?v=3" />
 </head>
 <body>
   <div class="tricolour-bar"></div>
@@ -82,12 +82,38 @@
         </div>
       </div>
 
-      <!-- Festival / Offer Banner Poster -->
-      <div class="card mt-3" style="background:linear-gradient(135deg, rgba(255,122,24,0.2), rgba(236,72,153,0.18), rgba(139,92,246,0.22)); border-color:rgba(255,122,24,0.45); text-align:center; padding:36px 24px;">
-        <span class="hero-eyebrow" style="margin-bottom:12px;">🎉 Festival & Offer Poster</span>
-        <h2 class="section-title" style="font-size:1.9rem;">Celebrate Every Moment With Indian AI Voices</h2>
-        <p class="section-sub" style="margin:8px auto 18px; max-width:560px;">Special festival offers & seasonal posters will appear right here. Start creating Hindi, Marathi & regional voiceovers free today!</p>
-        <button class="btn btn-primary" onclick="currentUser ? showView('studio') : showAuth('signup')">Claim 3 Free Generations</button>
+      <!-- Auto-Rotating 3-Slide Hero Carousel -->
+      <div class="carousel-wrap mt-3" id="homeCarousel">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Slide 1: Christmas Offer -->
+          <div class="carousel-slide slide-xmas">
+            <span class="hero-eyebrow" style="margin-bottom:12px;">🎄 Christmas Special Offer</span>
+            <h2 class="section-title" style="font-size:2rem;">10 Days Free Audio Generation For Everyone!</h2>
+            <p class="section-sub" style="margin:8px auto 20px; max-width:580px;">Celebrate Christmas with VaniAI! Create Hindi, Marathi &amp; regional AI voiceovers totally free for the next 10 days — zero card, zero UPI.</p>
+            <button class="btn btn-primary" onclick="currentUser ? showView('studio') : showAuth('signup')">Claim Free Christmas Access</button>
+          </div>
+
+          <!-- Slide 2: Built for Indian Creators -->
+          <div class="carousel-slide slide-studio">
+            <span class="hero-eyebrow" style="margin-bottom:12px;">⚡ Built for Gen-Z Creators</span>
+            <h2 class="section-title" style="font-size:2rem;">10+ Indian Languages. 20 Neural Voices.</h2>
+            <p class="section-sub" style="margin:8px auto 20px; max-width:580px;">Turn your Reels, YouTube Shorts, and podcast scripts into crisp, natural MP3 voiceovers in seconds.</p>
+            <button class="btn btn-primary" onclick="currentUser ? showView('studio') : showAuth('signup')">Try Text-to-Speech Now</button>
+          </div>
+
+          <!-- Slide 3: Creator Thoughts & Reviews -->
+          <div class="carousel-slide slide-reviews">
+            <span class="hero-eyebrow" style="margin-bottom:12px;">★★★★★ Loved by Creators</span>
+            <h2 class="section-title" style="font-size:1.85rem;">“Best free Indian AI voice studio for Reels &amp; Shorts!”</h2>
+            <p class="section-sub" style="margin:8px auto 20px; max-width:580px;">“Super clean UI, natural Hindi &amp; Marathi voices, and instant MP3 downloads.” — Rohan Deshmukh, Pune</p>
+            <button class="btn btn-secondary" onclick="showAuth('signup')">Join Free Today</button>
+          </div>
+        </div>
+        <div class="carousel-dots" id="carouselDots">
+          <button class="dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+          <button class="dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+          <button class="dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+        </div>
       </div>
 
       <!-- Creator Reviews -->
@@ -438,6 +464,6 @@
   </main>
 
   <div id="toast"></div>
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=3"></script>
 </body>
 </html>

@@ -464,3 +464,61 @@ th { color: var(--text-muted); font-weight: 700; text-transform: uppercase; font
 .mt-2 { margin-top: 16px; }
 .mt-3 { margin-top: 24px; }
 .text-muted { color: var(--text-muted); font-size: 0.88rem; }
+
+/* Auto-Rotating Carousel */
+.carousel-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-accent);
+  box-shadow: var(--shadow);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  padding: 46px 28px 56px;
+  text-align: center;
+  backdrop-filter: blur(18px);
+}
+
+.slide-xmas {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(16, 185, 129, 0.2), rgba(139, 92, 246, 0.24));
+}
+
+.slide-studio {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(236, 72, 153, 0.22), rgba(34, 211, 238, 0.18));
+}
+
+.slide-reviews {
+  background: linear-gradient(135deg, rgba(255, 122, 24, 0.22), rgba(139, 92, 246, 0.22), rgba(16, 185, 129, 0.16));
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.carousel-dots .dot.active {
+  width: 28px;
+  background: linear-gradient(90deg, var(--saffron), var(--pink), var(--cyan));
+}
